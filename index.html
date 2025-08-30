@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<h2>📄 பதிவிறக்கங்கள்</h2>
+<ul>
+<li><a href="#" onclick="alert('உதாரணம்: PDF இணைப்பு சேர்க்கவும்')">தொகுதி அறிக்கை (PDF)</a></li>
+<li><a href="#" onclick="alert('உதாரணம்: PDF இணைப்பு சேர்க்கவும்')">சாதனை சுருக்கம் (PDF)</a></li>
+</ul>
+<p style="color:var(--muted);font-size:14px">※ உங்கள் ஆவணங்களின் இணைப்புகளை இங்கே புதுப்பிக்கவும்.</p>
+</div>
+</div>
+</section>
+
+
+<section id="contact">
+<div class="container contact">
+<div class="card">
+<h2>📬 தொடர்பு</h2>
+<form onsubmit="sendMsg(event)" aria-label="Contact form">
+<label class="sr-only" for="name">பெயர்</label>
+<input class="input" id="name" name="name" placeholder="உங்கள் பெயர்" required />
+<div style="height:10px"></div>
+<label class="sr-only" for="phone">தொலைபேசி</label>
+<input class="input" id="phone" name="phone" placeholder="தொலைபேசி (விரும்பினால்)" />
+<div style="height:10px"></div>
+<label class="sr-only" for="msg">செய்தி</label>
+<textarea id="msg" class="input" name="message" placeholder="உங்கள் கருத்து / கோரிக்கை" required></textarea>
+<div style="height:12px"></div>
+<button class="btn" type="submit">அனுப்பு</button>
+</form>
+<p id="formStatus" aria-live="polite" style="margin-top:10px;color:var(--muted)"></p>
+</div>
+<div class="card">
+<h2>🏢 அலுவலகம்</h2>
+<p>சுலூர் MLA அலுவலகம்<br/> (முகவரி இங்கே புதுப்பிக்கவும்)</p>
+<p>📞 <a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a><br/>✉️ <a href="mailto:office@example.com">office@example.com</a></p>
+<iframe title="Sulur Map" style="width:100%;height:220px;border:1px solid #1f2a44;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sulur%2C%20Coimbatore&output=embed"></iframe>
+</div>
+</div>
+</section>
+
+
+<footer>
+<div class="container" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between">
+<div>© <span id="year"></span> சுலூர் MLA — வி. பி. கந்தவேல். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</div>
+<div>
+<a href="#bio">About</a> · <a href="#services">Services</a> · <a href="#development">Development</a> · <a href="#contact">Contact</a>
+</div>
+</div>
+</footer>
+
+
+<script>
+function toggleMenu(){
+const nav = document.getElementById('menu');
+const isOpen = nav.classList.toggle('open');
+document.querySelector('.burger').setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+function sendMsg(e){
+e.preventDefault();
+const name = document.getElementById('name').value.trim();
+const phone = document.getElementById('phone').value.trim();
+const message = document.getElementById('msg').value.trim();
+const payload = {name, phone, message, date:new Date().toISOString()};
+localStorage.setItem('contact-'+Date.now(), JSON.stringify(payload));
+document.getElementById('formStatus').textContent = 'நன்றி! உங்கள் தகவல் பதிவு செய்யப்பட்டது.';
+e.target.reset();
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
